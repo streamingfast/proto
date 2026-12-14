@@ -10,6 +10,11 @@
 //
 //     repeated Transaction txs = 1 [(firehose.transactions) = true];
 //     int64 received_at_ms = 2 [(firehose.non_deterministic) = true];
+//     repeated Log logs = 4 [(firehose.element) = "log"];
+//   }
+//
+//   message Header {
+//     uint64 gas_used = 11 [(firehose.quantity) = "gas"];
 //   }
 //
 // Extension number 76145 is intentionally unused: it was `header`, which got removed.
@@ -34,4 +39,18 @@ extend google.protobuf.FieldOptions {
   // non_deterministic marks fields whose value may differ between nodes for the
   // same block; tooling may clear them when diffing blocks.
   bool non_deterministic = 76147;
+
+  // element marks a repeated field, at any depth of the block message tree, whose
+  // entries are a countable kind of block element. The value is the kind label,
+  // singular, lower snake_case (e.g. `call`, `log`, `instruction`). Consumers count
+  // occurrences per block along every descriptor path from the root Block message to
+  // the annotated field. `transactions` implicitly counts as kind `transaction`, so
+  // do not annotate the transactions field with both.
+  string element = 76149;
+
+  // quantity marks an unsigned integer scalar field (uint32, uint64, fixed32 or
+  // fixed64), at any depth of the block message tree, whose value is summed per
+  // block under the given kind label (e.g. `gas` for an Ethereum header `gas_used`,
+  // `compute_unit` for Solana `compute_units_consumed`).
+  string quantity = 76150;
 }

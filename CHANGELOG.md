@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 * Added `firehose/options.proto` (package `firehose`) with the `(firehose.block)`, `(firehose.transactions)` and `(firehose.non_deterministic)` options to annotate a chain's Block protobuf definition.
+* Added `(firehose.element)` (76149) and `(firehose.quantity)` (76150) field options to `firehose/options.proto`, marking countable repeated block elements and summable unsigned integer quantities respectively.
 
 ## 2023-12-08
 
